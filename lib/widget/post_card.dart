@@ -92,7 +92,6 @@ class PostCard extends StatelessWidget {
                       ? Image.network(postImage!)
                       : Image.asset(postImage!)
                 : const SizedBox.shrink(),
-
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
