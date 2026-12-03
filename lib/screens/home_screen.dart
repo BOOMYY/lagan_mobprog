@@ -1,6 +1,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lagan_mobprog/constant.dart';
 import 'package:lagan_mobprog/screens/newsfeed_screen.dart';
+import 'package:lagan_mobprog/screens/profile_screen.dart';
 import 'package:lagan_mobprog/widget/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -32,6 +33,8 @@ class _HomeScreenState extends State<HomeScreen> {
           // Add the NotificationScreen widget to the PageView
           NewsfeedScreen(),
           NotificationScreen(),
+          // 3 add profile screen
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -71,6 +74,15 @@ class _HomeScreenState extends State<HomeScreen> {
     if (_selectedIndex == 1) {
       return CustomText(
         text: 'Notifications',
+        fontSize: ScreenUtil().setSp(25),
+        color: fbTextColorWhite,
+        fontFamily: 'Klavika',
+        fontWeight: FontWeight(800),
+      );
+    }
+    if (_selectedIndex == 2) {
+      return CustomText(
+        text: 'Victor Von Doom',
         fontSize: ScreenUtil().setSp(25),
         color: fbTextColorWhite,
         fontFamily: 'Klavika',

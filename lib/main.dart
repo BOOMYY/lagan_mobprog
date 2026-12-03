@@ -21,7 +21,7 @@ class MainApp extends StatelessWidget {
       builder: (_, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: "Facebook Clone",
+          title: "Facebook Replication",
           initialRoute: "/home",
           routes: {
             "/home": (context) => const HomeScreen(),
