@@ -20,169 +20,167 @@ class _ProfileScreenState extends State<ProfileScreen> {
       length: 3,
       child: Container(
         color: Colors.white,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Container(
-                    height: 200,
-                    decoration: BoxDecoration(
-                      color: Colors.grey[300],
-                      image: const DecorationImage(
-                        image: NetworkImage(
-                          'https://picsum.photos/seed/profile_cover/800/400',
-                        ),
-                        fit: BoxFit.cover,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  height: 200,
+                  decoration: BoxDecoration(
+                    color: Colors.grey[300],
+                    image: const DecorationImage(
+                      image: NetworkImage(
+                        'https://picsum.photos/seed/profile_cover/800/400',
                       ),
+                      fit: BoxFit.cover,
                     ),
                   ),
-                  Positioned(
-                    bottom: -50,
-                    left: ScreenUtil().setWidth(20),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        CircleAvatar(
-                          radius: ScreenUtil().setWidth(50),
-                          backgroundImage: NetworkImage(
-                            'https://i.redd.it/vxjoya9vcd841.jpg',
+                ),
+                Positioned(
+                  bottom: -50,
+                  left: ScreenUtil().setWidth(20),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      CircleAvatar(
+                        radius: ScreenUtil().setWidth(50),
+                        backgroundImage: NetworkImage(
+                          'https://i.redd.it/vxjoya9vcd841.jpg',
+                        ),
+                      ),
+                      Positioned(
+                        bottom: 0,
+                        right: 0,
+                        child: CircleAvatar(
+                          radius: 15,
+                          backgroundColor: Colors.grey[300],
+                          child: Icon(
+                            Icons.camera_alt,
+                            size: 16,
+                            color: Colors.black,
                           ),
                         ),
-                        Positioned(
-                          bottom: 0,
-                          right: 0,
-                          child: CircleAvatar(
-                            radius: 15,
-                            backgroundColor: Colors.grey[300],
-                            child: Icon(
-                              Icons.camera_alt,
-                              size: 16,
-                              color: Colors.black,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: ScreenUtil().setHeight(55)),
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: ScreenUtil().setWidth(20),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomText(
+                    text: 'Victor Von Doom',
+                    fontSize: ScreenUtil().setSp(15),
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  SizedBox(height: ScreenUtil().setHeight(10)),
+                  Row(
+                    children: [
+                      CustomText(
+                        text: '3K',
+                        fontSize: ScreenUtil().setSp(15),
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      SizedBox(width: ScreenUtil().setWidth(10)),
+                      CustomText(
+                        text: 'Followers',
+                        fontSize: ScreenUtil().setSp(15),
+                        color: Colors.grey,
+                        fontWeight: FontWeight.w100,
+                      ),
+                      SizedBox(width: ScreenUtil().setWidth(5)),
+                      Icon(
+                        Icons.circle,
+                        size: ScreenUtil().setSp(5),
+                        color: Colors.grey,
+                      ),
+                      SizedBox(width: ScreenUtil().setWidth(5)),
+                      CustomText(
+                        text: '500',
+                        fontSize: ScreenUtil().setSp(15),
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      SizedBox(width: ScreenUtil().setWidth(10)),
+                      CustomText(
+                        text: 'Following',
+                        fontSize: ScreenUtil().setSp(15),
+                        color: Colors.grey,
+                        fontWeight: FontWeight.w100,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: ScreenUtil().setHeight(10)),
+                  Row(
+                    children: [
+                      CustomButton(
+                        buttonName: "Follow",
+                        onPressed: () {
+                          // Handle follow button press
+                        },
+                      ),
+                      SizedBox(width: ScreenUtil().setWidth(10)),
+                      CustomButton(
+                        buttonName: "Message",
+                        onPressed: () {
+                          // Handle message button press
+                        },
+                        buttonType: 'outlined',
+                      ),
+                    ],
                   ),
                 ],
               ),
-              SizedBox(height: ScreenUtil().setHeight(55)),
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: ScreenUtil().setWidth(20),
+            ),
+            SizedBox(height: ScreenUtil().setHeight(10)),
+            TabBar(
+              indicatorColor: fbDarkPrimary,
+              tabs: [
+                Tab(
+                  child: CustomText(
+                    text: 'Posts',
+                    fontSize: ScreenUtil().setSp(15),
+                    color: Colors.black,
+                  ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      text: 'Victor Von Doom',
-                      fontSize: ScreenUtil().setSp(15),
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    SizedBox(height: ScreenUtil().setHeight(10)),
-                    Row(
-                      children: [
-                        CustomText(
-                          text: '3K',
-                          fontSize: ScreenUtil().setSp(15),
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(10)),
-                        CustomText(
-                          text: 'Followers',
-                          fontSize: ScreenUtil().setSp(15),
-                          color: Colors.grey,
-                          fontWeight: FontWeight.w100,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(5)),
-                        Icon(
-                          Icons.circle,
-                          size: ScreenUtil().setSp(5),
-                          color: Colors.grey,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(5)),
-                        CustomText(
-                          text: '500',
-                          fontSize: ScreenUtil().setSp(15),
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(10)),
-                        CustomText(
-                          text: 'Following',
-                          fontSize: ScreenUtil().setSp(15),
-                          color: Colors.grey,
-                          fontWeight: FontWeight.w100,
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: ScreenUtil().setHeight(10)),
-                    Row(
-                      children: [
-                        CustomButton(
-                          buttonName: "Follow",
-                          onPressed: () {
-                            // Handle follow button press
-                          },
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(10)),
-                        CustomButton(
-                          buttonName: "Message",
-                          onPressed: () {
-                            // Handle message button press
-                          },
-                          buttonType: 'outlined',
-                        ),
-                      ],
-                    ),
-                  ],
+                Tab(
+                  child: CustomText(
+                    text: 'About',
+                    fontSize: ScreenUtil().setSp(15),
+                    color: Colors.black,
+                  ),
                 ),
-              ),
-              SizedBox(height: ScreenUtil().setHeight(10)),
-              TabBar(
-                indicatorColor: fbDarkPrimary,
-                tabs: [
-                  Tab(
-                    child: CustomText(
-                      text: 'Posts',
-                      fontSize: ScreenUtil().setSp(15),
-                      color: Colors.black,
-                    ),
+                Tab(
+                  child: CustomText(
+                    text: 'Photos',
+                    fontSize: ScreenUtil().setSp(15),
+                    color: Colors.black,
                   ),
-                  Tab(
-                    child: CustomText(
-                      text: 'About',
-                      fontSize: ScreenUtil().setSp(15),
-                      color: Colors.black,
-                    ),
-                  ),
-                  Tab(
-                    child: CustomText(
-                      text: 'Photos',
-                      fontSize: ScreenUtil().setSp(15),
-                      color: Colors.black,
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: ScreenUtil().setHeight(2000),
-                child: TabBarView(children: [_posts(), _about(), _photos()]),
-              ),
-            ],
-          ),
+                ),
+              ],
+            ),
+            Expanded(
+              child: TabBarView(children: [_posts(), _about(), _photos()]),
+            ),
+          ],
         ),
       ),
     );
   }
 
   Widget _posts() {
-    return Column(
+    return ListView(
+      padding: EdgeInsets.zero,
       children: [
         PostCard(
           userName: 'Victor Von Doom',
@@ -210,7 +208,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _about() {
-    return Column(
+    return ListView(
+      padding: EdgeInsets.zero,
       children: [
         CustomInfo(
           name: 'Works',
